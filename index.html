@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAKEOFF · Airport benefits pass by Times Prime</title>
+<meta name="description" content="TAKEOFF is an airport benefits pass by Times Prime. Pick your airports, choose any 2 food and drink offers, and redeem them inside the terminal.">
+<link rel="preload" href="assets/fonts/Gabarito-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/motion.css">
+<script>
+  // Desktop layout is built at 1728px (the Figma frame) and scaled to the window.
+  (function () {
+    var fit = function () { document.documentElement.style.setProperty('--z', (document.documentElement.clientWidth / 1728).toFixed(5)); };
+    fit(); addEventListener('resize', fit);
+    document.documentElement.classList.add('js');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduce');
+  })();
+</script>
+</head>
+<body>
+<!-- Keys out the flat #f5f5f5 backdrop of Animation 1 (hero phone), so the offer cards it pops out sit
+     on the sky. Pixels that are clearly coloured (cards, logos, food; "coloured" means more than the
+     blue tint the cards' shadows carry), brighter than the backdrop (the cards' white rims) or dark
+     (text) stay solid, and a 3 px closing fills the text edges inside the cards. Everything else is
+     backdrop darkened by shadow and becomes black at the matching opacity, so the shadows fall on
+     the sky (only where the video has pixels: at some zoom levels the browser adds a part-covered
+     edge row, which would otherwise turn into a thin black line). The phone body (minus its four
+     corners) is kept exactly as filmed. -->
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="phoneKey" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" result="t1" values="-37.4175 17.0978 44.226 0 -23.8438  25.5 0 -25.5 0 -.4  -24.2802 29.6035 .4142 0 -5.9125  0 0 0 0 1"/>
+    <feColorMatrix in="t1" result="s1" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 1 1 0 0"/>
+    <feColorMatrix in="SourceGraphic" result="t2" values="25.5 -25.5 0 0 -.4  0 25.5 -25.5 0 -.4  2.033 -18.6609 26.1904 0 -9.7125  0 0 0 0 1"/>
+    <feColorMatrix in="t2" result="s2" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 1 1 0 0"/>
+    <feColorMatrix in="SourceGraphic" result="t3" values="13.5533 45.594 4.6028 0 -62.25  -1.8071 -6.0792 -.6137 0 3.6667  0 0 0 0 0  0 0 0 0 1"/>
+    <feColorMatrix in="t3" result="s3" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 1 0 0 0"/>
+    <feComposite in="s1" in2="s2" operator="arithmetic" k2="1" k3="1" result="s12"/>
+    <feComposite in="s12" in2="s3" operator="arithmetic" k2="1" k3="1" result="solid0"/>
+    <feMorphology in="solid0" operator="dilate" radius=".002778 .002083" result="grown"/>
+    <feMorphology in="grown" operator="erode" radius=".002778 .002083" result="solid"/>
+    <feComposite in="SourceGraphic" in2="solid" operator="in" result="cards"/>
+    <feColorMatrix in="SourceGraphic" result="shade" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.22128 -.7444 -.07515 0 1"/>
+    <feComposite in="shade" in2="solid" operator="out" result="shadow"/>
+    <feComposite in="shadow" in2="SourceAlpha" operator="in" result="shadowA"/>
+    <feComposite in="cards" in2="shadowA" operator="arithmetic" k2="1" k3="1" result="keyed"/>
+    <feOffset in="SourceGraphic" x=".275463" y="0" width=".448148" height="1" result="body1"/>
+    <feOffset in="SourceGraphic" x=".171759" y=".077778" width=".655556" height=".844444" result="body2"/>
+    <feMerge><feMergeNode in="keyed"/><feMergeNode in="body1"/><feMergeNode in="body2"/></feMerge>
+  </filter>
+</svg>
+<a class="skip" href="#how-it-works">Skip to content</a>
+<div class="page" id="top">
+
+  <!-- ============================== HERO ============================== -->
+  <header class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-gradient"></div>
+      <div class="glow-bank"></div>
+      <div class="glow-blue"></div>
+      <div class="glow-yellow"></div>
+      <div class="hero-seam"></div>
+      <img class="cloud-strip" id="cloudStrip" src="assets/img/cloud-bank.png" alt="">
+      <img class="cloud cloud-a" id="cloudA" src="assets/img/cloud-cluster.png" alt="">
+      <img class="cloud cloud-b" id="cloudB" src="assets/img/cloud-cluster.png" alt="">
+      <div class="glow-white"></div>
+    </div>
+
+    <nav class="nav-hero" id="navHero" aria-label="Main">
+      <a class="nav-logo" href="#top" aria-label="TAKEOFF, from the Times Prime collection"><img src="assets/img/logo-takeoff-white.png" alt="" width="153" height="45"></a>
+      <div class="nav-hero-tabs">
+        <a href="#how-it-works" data-scroll>How it works</a>
+        <a href="#benefits" data-scroll>Benefits</a>
+        <a href="#where-it-works" data-scroll>Where it works</a>
+        <a href="#plan-your-route" data-scroll>Plan your route</a>
+        <a href="#faq" data-scroll>FAQ</a>
+      </div>
+      <a class="btn-getapp" href="#pricing" data-scroll>Get the app</a>
+    </nav>
+
+    <img class="hero-plane" id="heroPlane" src="assets/img/plane.png" alt="" aria-hidden="true">
+
+    <div class="hero-copy">
+      <h1 class="read" id="read" aria-label="Your journey deserves a better airport experience.">
+        <span class="read-pill" id="readPill" aria-hidden="true"></span>
+        <span class="read-text" id="readText" aria-hidden="true">Your journey deserves a<br>better <span class="static-mark">airport experience.</span></span>
+      </h1>
+      <p class="hero-sub">Pick your airports, choose any 2 food and drink offers,<br>and redeem them inside the terminal.</p>
+    </div>
+
+    <div class="hero-pills" id="heroPills">
+      <span class="hpill" style="--x:400px;--y:640px;--w:152px"><span class="hpill-ic"><img src="assets/img/brand-starbucks.png" alt=""></span>Free latte</span>
+      <span class="hpill" style="--x:282px;--y:846px;--w:160px"><span class="hpill-ic"><img src="assets/img/brand-cococart.png" alt=""></span>Free snack</span>
+      <span class="hpill" style="--x:414px;--y:1052px;--w:138px"><span class="hpill-ic hpill-ic--loc"></span>Delhi T1</span>
+      <span class="hpill" style="--x:1176px;--y:640px;--w:178px"><span class="hpill-ic"><img src="assets/img/brand-uber.png" alt=""></span>30% off Uber</span>
+      <span class="hpill" style="--x:1286px;--y:846px;--w:172px"><span class="hpill-ic"><img src="assets/img/brand-smoor.png" alt=""></span>Hot brownie</span>
+      <span class="hpill" style="--x:1176px;--y:1052px;--w:163px"><span class="hpill-ic hpill-ic--loc"></span>Mumbai T2</span>
+    </div>
+
+    <div class="hero-phone" id="heroPhone">
+      <div class="phone-shadow" aria-hidden="true"></div>
+      <video id="phoneVideo" class="phone-video" style="filter: url(#phoneKey)" src="assets/video/animation-1.mp4" poster="assets/img/phone-poster.jpg" muted loop playsinline preload="auto" aria-label="The TAKEOFF app activating a pass for Bengaluru T1"></video>
+      <button class="vid-toggle" type="button" data-video="phoneVideo" aria-label="Pause animation"><span></span></button>
+    </div>
+  </header>
+
+  <!-- ===================== EVERYTHING AFTER THE HERO ===================== -->
+  <div class="after-hero">
+    <div class="cloud-carry" aria-hidden="true"><img class="cloud-strip cloud-strip--carry" id="cloudCarry" src="assets/img/cloud-bank.png" alt=""></div>
+
+    <nav class="nav-dark" id="navDark" aria-label="Sections">
+      <span class="nav-bg" aria-hidden="true"></span>
+      <a class="nav-logo" href="#top" aria-label="Back to top"><img src="assets/img/logo-takeoff-white.png" alt="" width="153" height="45"></a>
+      <div class="tabs" id="tabs">
+        <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
+        <a class="tab" href="#how-it-works" data-scroll data-section="how-it-works">How it works</a>
+        <a class="tab" href="#benefits" data-scroll data-section="benefits">Benefits</a>
+        <a class="tab" href="#where-it-works" data-scroll data-section="where-it-works">Where it works</a>
+        <a class="tab" href="#plan-your-route" data-scroll data-section="plan-your-route">Plan your route</a>
+        <a class="tab" href="#faq" data-scroll data-section="faq">FAQ</a>
+      </div>
+      <a class="btn-getapp btn-getapp--sm" href="#pricing" data-scroll>Get the app</a>
+    </nav>
+
+    <!-- ============================ OVERVIEW ============================ -->
+    <section class="overview" id="overview" data-tab="how-it-works" aria-labelledby="overviewTitle">
+      <p class="eyebrow ov-eyebrow">WHAT IS TAKEOFF</p>
+      <h2 class="ov-title" id="overviewTitle">
+        <span class="ov-lead">ONE PASS.</span> MORE REASONS TO ENJOY<br>YOUR AIRPORT JOURNEY.
+      </h2>
+      <p class="ov-copy">TAKEOFF is an airport benefits pass by Times Prime<br>that makes every airport visit more rewarding.</p>
+      <p class="ov-mark"><span>Enjoy more of what you love, before you take off.</span></p>
+    </section>
+
+    <!-- ========================== HOW IT WORKS ========================== -->
+    <section class="how" id="how-it-works" data-tab="how-it-works" data-anchor="1822" aria-labelledby="howTitle">
+      <span class="tag how-tag">How it works</span>
+      <h2 class="how-title" id="howTitle">Three taps in.</h2>
+      <div class="how-steps" aria-hidden="true">
+        <span>01</span><i></i><span>02</span><i></i><span>03</span>
+        <svg width="25" height="22" viewBox="0 0 25 22" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.25 20.75h22.5"/><path d="M3.2 13.4 6.6 15.2a2 2 0 0 0 1.7.1L23 9.3a1.6 1.6 0 0 0-1.3-3L17 8.1 8.6 1.6 5.9 3l5 6.4-4.6 1.9-3.5-1.8-1.6.8 2 3.1Z"/></svg>
+      </div>
+
+      <ol class="how-cards">
+        <li class="step step--1" style="--r:-1.6deg">
+          <div class="step-shadow"></div>
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <span class="step-tag">Step 1</span>
+            <h3>Choose your airports</h3>
+            <p>Departure and arrival. Offers unlock along your<br>journey.</p>
+            <div class="route-chip" aria-label="Example route from Delhi T1 to Mumbai T2">
+              <span class="rc-lbl rc-lbl--from">FROM</span><span class="rc-dot rc-dot--a"></span><b class="rc-code rc-code--a">DEL T1</b>
+              <i class="rc-line rc-line--a"></i>
+              <svg class="rc-plane" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3f8ef5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+              <i class="rc-line rc-line--b"></i>
+              <span class="rc-lbl rc-lbl--to">TO</span><span class="rc-dot rc-dot--b"></span><b class="rc-code rc-code--b">BOM T2</b>
+            </div>
+          </div>
+          <span class="step-arrow step-arrow--y" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0.5 6h11M6 0.5 11.5 6 6 11.5"/></svg></span>
+        </li>
+        <li class="step step--2" style="--r:1.2deg">
+          <div class="step-shadow"></div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <span class="step-tag">Step 2</span>
+            <h3>Indulge in any food &amp; drink<br>offers</h3>
+            <p>Valid across both airports. No spends needed.</p>
+            <div class="pick-chip">
+              <span class="pc-logo"><img src="assets/img/brand-starbucks.png" alt="Starbucks"></span>
+              <b class="pc-plus">+</b>
+              <span class="pc-logo"><img src="assets/img/brand-smoor.png" alt="Smoor"></span>
+              <span class="pc-pill">Pick any 2</span>
+            </div>
+          </div>
+          <span class="step-arrow step-arrow--n" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff93f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0.5 6h11M6 0.5 11.5 6 6 11.5"/></svg></span>
+        </li>
+        <li class="step step--3" style="--r:-1deg">
+          <div class="step-shadow"></div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <span class="step-tag">Step 3</span>
+            <h3>Redeem in the terminal</h3>
+            <p>Generate a code and use it at participating<br>outlets.</p>
+            <div class="gen-chip">
+              <span class="gen-btn">Generate code</span>
+              <span class="gen-ok"><i><svg width="11" height="8" viewBox="0 0 11 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4.2 3.9 7 10 1"/></svg></i></span>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============================ BENEFITS ============================ -->
+    <section class="benefits" id="benefits" data-tab="benefits" data-anchor="2687" aria-labelledby="benefitsTitle">
+      <span class="tag tag--blue ben-tag">Benefits</span>
+      <h2 class="ben-title" id="benefitsTitle">What's in the pass</h2>
+
+      <div class="fnb">
+        <div class="fnb-intro">
+          <img class="fnb-photo" src="assets/img/food-court.jpg" alt="">
+          <span class="fnb-sticker">Pick any 2</span>
+          <h3 class="fnb-title">Food &amp; drinks</h3>
+          <p class="fnb-sub">Pick any 2 across your departure and arrival airports. Redeem inside the terminal.</p>
+        </div>
+        <ul class="offers" aria-label="Food and drink offers">
+          <li class="offer"><span class="of-head"><span class="of-logo"><img src="assets/img/brand-starbucks.png" alt=""></span><span class="of-brand">Starbucks<small>Coffee</small></span></span><span class="of-free">FREE</span><b class="of-name">Short Latte</b><span class="of-worth">worth <b>₹360</b></span></li>
+          <li class="offer"><span class="of-head"><span class="of-logo"><img src="assets/img/brand-starbucks.png" alt=""></span><span class="of-brand">Starbucks<small>Coffee</small></span></span><span class="of-free">FREE</span><b class="of-name">Short Cappuccino</b><span class="of-worth">worth <b>₹350</b></span></li>
+          <li class="offer"><span class="of-head"><span class="of-logo"><img src="assets/img/brand-cococart.png" alt=""></span><span class="of-brand">Cococart<small>Snack</small></span></span><span class="of-free">FREE</span><b class="of-name">Any Snack</b><span class="of-worth">worth <b>₹350</b></span></li>
+          <li class="offer"><span class="of-head"><span class="of-logo"><img src="assets/img/brand-smoor.png" alt=""></span><span class="of-brand">Smoor<small>Treats</small></span></span><span class="of-free">FREE</span><b class="of-name">Hot Chocolate</b><span class="of-worth">worth <b>₹150</b></span></li>
+          <li class="offer"><span class="of-head"><span class="of-logo"><img src="assets/img/brand-smoor.png" alt=""></span><span class="of-brand">Smoor<small>Treats</small></span></span><span class="of-free">FREE</span><b class="of-name">Hot Brownie</b><span class="of-worth">worth <b>₹160</b></span></li>
+          <li class="offer"><span class="of-head"><span class="of-logo"><img src="assets/img/brand-smoor.png" alt=""></span><span class="of-brand">Smoor<small>Treats</small></span></span><span class="of-free">FREE</span><b class="of-name">Cappuccino &amp; Croissant</b><span class="of-worth">worth <b>₹500</b></span></li>
+        </ul>
+        <p class="fnb-soon">Coming soon, more offers on the way</p>
+      </div>
+
+      <div class="rides">
+        <span class="rides-logo"><img src="assets/img/brand-uber.png" alt="Uber"></span>
+        <div class="rides-head">
+          <p class="rides-eyebrow">AIRPORT RIDES</p>
+          <h3>Ride in, ride out</h3>
+        </div>
+        <p class="rides-sub">Save on Uber rides to and from the airport.</p>
+        <div class="ride ride--a">
+          <span class="ride-name">Uber Reserve<small>Pre-booked airport ride</small></span>
+          <span class="ride-val">30% off<small>worth ₹150</small></span>
+        </div>
+        <div class="ride ride--b">
+          <span class="ride-name">Uber Premier<small>Premium airport ride</small></span>
+          <span class="ride-val">20% off<small>worth ₹50</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= WHERE IT WORKS ========================= -->
+    <section class="where" id="where-it-works" data-tab="where-it-works" data-anchor="3631" aria-labelledby="whereTitle">
+      <div class="stack" id="stack" aria-label="Airports where TAKEOFF works">
+        <figure class="frame" data-slot="0"><img src="assets/img/airport-mumbai-t2.jpg" alt="Mumbai airport Terminal 2"><figcaption><i></i>BOM T2</figcaption></figure>
+        <figure class="frame" data-slot="1"><img src="assets/img/airport-bengaluru-t2.jpg" alt="Bengaluru airport Terminal 2"><figcaption><i></i>BLR T2</figcaption></figure>
+        <figure class="frame" data-slot="2"><img src="assets/img/airport-delhi-t3.jpg" alt="Delhi airport Terminal 3"><figcaption><i></i>DEL T3</figcaption></figure>
+      </div>
+      <div class="where-intro">
+        <span class="tag tag--tilt where-tag">Where it works</span>
+        <h2 class="where-title" id="whereTitle">Your airport,<br>covered.</h2>
+        <p class="where-copy">From departure to arrival, discover the airports where Takeoff benefits are available.</p>
+      </div>
+      <div class="stat">
+        <span class="stat-window"><img src="assets/img/airport-aerial.jpg" alt=""></span>
+        <b class="stat-num">20+</b>
+        <span class="stat-lbl">Airports across India</span>
+      </div>
+    </section>
+
+    <!-- ========================= PLAN YOUR ROUTE ========================= -->
+    <!-- Restored from the original TAKEOFF Figma ("PLAN YOUR ROUTE": See what waits at both ends). -->
+    <section class="plan" id="plan-your-route" data-tab="plan-your-route" data-anchor="4115" aria-labelledby="planTitle">
+      <p class="plan-eyebrow">PLAN YOUR ROUTE</p>
+      <h2 class="plan-title" id="planTitle">See what waits at both ends.</h2>
+      <p class="plan-sub">Pick an airport and terminal to preview offers.</p>
+
+      <div class="leg" id="legDel" data-side="0" aria-label="Departure: Delhi, DEL T1">
+        <p class="leg-label">DEPARTURE</p>
+        <span class="leg-pick" aria-live="polite">Any 1 of 3</span>
+        <button class="leg-sel" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="menuDel"><span class="leg-city">Delhi</span><b class="leg-code">DEL T1</b><span class="leg-chev" aria-hidden="true"><svg width="18" height="11" viewBox="-1.3 -1.3 18.1 10.4" fill="none" stroke="#0f172a" stroke-width="2.58" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0l7.742 7.742L15.484 0"/></svg></span></button>
+        <ul class="leg-menu" id="menuDel" role="listbox" aria-label="Departure terminal" hidden></ul>
+        <ul class="leg-offers" id="offersDel">
+          <li class="lo"><span class="lo-logo"><img src="assets/img/brand-starbucks.png" alt=""></span><span class="lo-brand">Starbucks</span><b class="lo-name">Short Latte</b><span class="lo-worth">worth</span><b class="lo-price">₹360</b></li>
+          <li class="lo"><span class="lo-logo"><img src="assets/img/brand-starbucks.png" alt=""></span><span class="lo-brand">Starbucks</span><b class="lo-name">Short Cappuccino</b><span class="lo-worth">worth</span><b class="lo-price">₹350</b></li>
+          <li class="lo"><span class="lo-logo"><img src="assets/img/brand-cococart.png" alt=""></span><span class="lo-brand">Cococart</span><b class="lo-name">Any Snack</b><span class="lo-worth">worth</span><b class="lo-price">₹350</b></li>
+        </ul>
+      </div>
+
+      <div class="leg" id="legBom" data-side="1" aria-label="Arrival: Mumbai, BOM T2">
+        <p class="leg-label">ARRIVAL</p>
+        <span class="leg-pick" aria-live="polite">Any 1 of 4</span>
+        <button class="leg-sel" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="menuBom"><span class="leg-city">Mumbai</span><b class="leg-code">BOM T2</b><span class="leg-chev" aria-hidden="true"><svg width="18" height="11" viewBox="-1.3 -1.3 18.1 10.4" fill="none" stroke="#0f172a" stroke-width="2.58" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0l7.742 7.742L15.484 0"/></svg></span></button>
+        <ul class="leg-menu" id="menuBom" role="listbox" aria-label="Arrival terminal" hidden></ul>
+        <ul class="leg-offers" id="offersBom">
+          <li class="lo"><span class="lo-logo"><img src="assets/img/brand-smoor.png" alt=""></span><span class="lo-brand">Smoor</span><b class="lo-name">Hot Chocolate</b><span class="lo-worth">worth</span><b class="lo-price">₹150</b></li>
+          <li class="lo"><span class="lo-logo"><img src="assets/img/brand-smoor.png" alt=""></span><span class="lo-brand">Smoor</span><b class="lo-name">Hot Brownie</b><span class="lo-worth">worth</span><b class="lo-price">₹160</b></li>
+          <li class="lo"><span class="lo-logo"><img src="assets/img/brand-smoor.png" alt=""></span><span class="lo-brand">Smoor</span><b class="lo-name">Cappuccino &amp; Croissant</b><span class="lo-worth">worth</span><b class="lo-price">₹500</b></li>
+          <li class="lo"><span class="lo-logo"><img src="assets/img/brand-cococart.png" alt=""></span><span class="lo-brand">Cococart</span><b class="lo-name">Any Snack</b><span class="lo-worth">worth</span><b class="lo-price">₹350</b></li>
+        </ul>
+      </div>
+
+      <button class="swap" id="routeSwap" type="button" aria-label="Swap departure and arrival">
+        <svg class="swap-ic" width="29" height="27" viewBox="-1.5 -1.5 28.8 26.7" fill="none" stroke="#111" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M.86 6.022h24.087M19.786 0l6.021 6.022-6.021 6.021M24.947 17.205H.86M6.022 11.183 0 17.205l6.022 6.022"/></svg>
+      </button>
+
+      <div class="plan-cta">
+        <div class="plan-cta-stub"><svg class="cta-dash" width="2" height="106" viewBox="-1 0 2 106" aria-hidden="true"><path d="M0 0V106" stroke="#111" stroke-width="1.72" stroke-dasharray="2.645 7.052" stroke-dashoffset="1.323"/></svg></div>
+        <p class="plan-cta-title" id="routeLine">From <span class="rl-a">DEL</span> to <span class="rl-b">BOM</span>, there's more along the way.</p>
+        <p class="plan-cta-sub">Activate before you fly, redeem inside the terminal. No minimum spend.</p>
+        <a class="btn-pass" href="#pricing" data-scroll>Buy the Pass</a>
+      </div>
+    </section>
+
+    <!-- ====================== AIRPORT ANIMATION ====================== -->
+    <section class="coverage" id="coverage" data-tab="plan-your-route" aria-labelledby="coverageTitle">
+      <div class="cov-video">
+        <video id="airportVideo" src="assets/video/animation-2.mp4" poster="assets/img/airport-poster.jpg" muted loop playsinline preload="auto" aria-label="An animated airport terminal with planes at the gates"></video>
+        <button class="vid-toggle vid-toggle--wide" type="button" data-video="airportVideo" aria-label="Pause animation"><span></span></button>
+      </div>
+      <ul class="cov-pills" aria-label="Example airports">
+        <li class="ap on" style="--x:127px;--y:268px">DEL T3</li>
+        <li class="ap" style="--x:224px;--y:103px">GOI</li>
+        <li class="ap" style="--x:180px;--y:425px">HYD</li>
+        <li class="ap on" style="--x:1402px;--y:103px">BLR T1</li>
+        <li class="ap on" style="--x:1413px;--y:425px">BOM T2</li>
+        <li class="ap" style="--x:1468px;--y:268px">JAI</li>
+      </ul>
+      <h2 class="cov-title" id="coverageTitle">Your airport. Your terminal. Your offers.</h2>
+      <p class="cov-sub">Choose from 20+ airports across India. Offers unlock at your departure and arrival terminals.</p>
+    </section>
+
+    <!-- =============================== FAQ =============================== -->
+    <section class="faq" id="faq" data-tab="faq" data-anchor="5787" aria-labelledby="faqTitle">
+      <div class="faq-intro">
+        <span class="tag tag--navy faq-tag">FAQ</span>
+        <h2 class="faq-title" id="faqTitle">Good to know.</h2>
+        <p class="faq-sub">Quick answers before you fly.</p>
+        <div class="support">
+          <div class="support-shadow"></div>
+          <div class="support-card">
+            <p class="support-title">Still have a question?</p>
+            <p class="support-sub">Our support team is happy to help.</p>
+            <a class="btn-support" href="#" data-placeholder="support">Contact support</a>
+          </div>
+        </div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-cats" id="faqCats" role="tablist" aria-label="FAQ categories">
+          <span class="faq-cat-pill" id="faqCatPill" aria-hidden="true"></span>
+          <button class="faq-cat" role="tab" aria-selected="true" data-cat="pass">The pass</button>
+          <button class="faq-cat" role="tab" aria-selected="false" data-cat="offers">Offers &amp; redemption</button>
+          <button class="faq-cat" role="tab" aria-selected="false" data-cat="airports">Airports &amp; partners</button>
+        </div>
+        <div class="faq-list" id="faqList" role="tabpanel">
+          <!-- filled by js/faq.js; this copy is the no-script fallback -->
+          <div class="qa open"><button class="qa-q" aria-expanded="true"><span class="qa-n">01</span><span class="qa-t">When does the 24 hours start?</span><span class="qa-i"></span></button><div class="qa-a"><p>Activate your pass in the app before your journey. The 24-hour timer starts when you activate it.</p></div></div>
+          <div class="qa"><button class="qa-q" aria-expanded="false"><span class="qa-n">02</span><span class="qa-t">Where do I buy the pass?</span><span class="qa-i"></span></button><div class="qa-a"><p>In the TAKEOFF app. Scan the QR code on this page to open the App Store or Google Play on your phone.</p></div></div>
+          <div class="qa"><button class="qa-q" aria-expanded="false"><span class="qa-n">03</span><span class="qa-t">Is there a minimum spend?</span><span class="qa-i"></span></button><div class="qa-a"><p>No. Activate before you fly and redeem inside the terminal, with no minimum spend.</p></div></div>
+          <div class="qa"><button class="qa-q" aria-expanded="false"><span class="qa-n">04</span><span class="qa-t">Which partners are available?</span><span class="qa-i"></span></button><div class="qa-a"><p>Starbucks, Cococart and Smoor for food and drink, plus Uber Reserve and Uber Premier for airport rides. More offers are on the way.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= PRICING ============================= -->
+    <section class="pricing" id="pricing" data-anchor="6591" aria-labelledby="pricingTitle">
+      <div class="pricing-glow" aria-hidden="true"></div>
+      <div class="pass">
+        <div class="pass-main">
+          <span class="tag tag--navy tag--tilt pass-tag">Ready for take-off?</span>
+          <h2 class="pass-title" id="pricingTitle">Make every airport<br>journey more rewarding.</h2>
+          <div class="pass-rule" aria-hidden="true"></div>
+          <div class="price">
+            <span class="price-lbl">STARTING FROM</span>
+            <b class="price-val">₹699</b>
+          </div>
+          <div class="incl">
+            <p class="incl-lbl">IN ONE PASS</p>
+            <ul>
+              <li><span class="incl-ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff93f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V6Z"/><path d="M12 7h1a2 2 0 0 1 0 4h-1"/><path d="M6 1.5v2M8.5 1.5v2"/></svg></span><b>Food &amp; coffee</b><small>Pick any 2 across both airports</small></li>
+              <li><span class="incl-ic"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="#fff93f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10.5V8.2l1.6-3.6A1.6 1.6 0 0 1 5 3.6h8a1.6 1.6 0 0 1 1.4 1L16 8.2v2.3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z"/><circle cx="5" cy="11.5" r="1.4"/><circle cx="13" cy="11.5" r="1.4"/><path d="M7 11.5h4"/></svg></span><b>Airport rides</b><small>Savings on Uber, to and from</small></li>
+              <li><span class="incl-ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff93f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.6"/></svg></span><b>24-hour validity</b><small>Starts when you activate</small></li>
+            </ul>
+          </div>
+          <a class="btn-buy" href="#passQr" id="buyBtn">Buy the pass in the app<svg width="16" height="16" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0.5 6h11M6 0.5 11.5 6 6 11.5"/></svg></a>
+          <p class="buy-note">Scan the QR code with your phone to get TAKEOFF.</p>
+        </div>
+        <div class="pass-stub" id="passQr">
+          <p class="stub-eyebrow">SCAN WITH YOUR PHONE</p>
+          <div class="qr-card" id="qrCard">
+            <i class="qr-b qr-b--tl"></i><i class="qr-b qr-b--tr"></i><i class="qr-b qr-b--bl"></i><i class="qr-b qr-b--br"></i>
+            <img class="qr-img" src="assets/img/qr-code.svg" alt="QR code that opens the TAKEOFF app on the App Store or Google Play">
+          </div>
+          <p class="stub-title">Scan to get the app</p>
+          <p class="stub-sub">Opens the App Store or Google Play<br>on your phone.</p>
+        </div>
+      </div>
+
+      <div class="save">
+        <p class="eyebrow save-eyebrow">MORE WAYS TO SAVE</p>
+        <h3 class="save-title">A little more to make<br>your journey rewarding.</h3>
+      </div>
+      <div class="promo">
+        <div class="promo-ics" aria-hidden="true">
+          <span class="promo-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z"/><path d="M6 11.4V16c0 1.3 2.7 2.8 6 2.8s6-1.5 6-2.8v-4.6"/><path d="M22 9.5v5"/></svg></span>
+          <span class="promo-ic"><svg width="28" height="26" viewBox="0 0 26 24" fill="none" stroke="#0f172a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19.5c.6-3.4 3.2-5.4 6.5-5.4s5.9 2 6.5 5.4"/><circle cx="18" cy="7" r="2.7"/><path d="M17.3 12.4c3.1-.3 5.6 1.5 6.2 4.6"/></svg></span>
+        </div>
+        <div class="promo-txt">
+          <p class="promo-title">Looking for Student or Group Offers?</p>
+          <p class="promo-sub">Contact our team to know more.</p>
+        </div>
+        <div class="promo-stub"><a class="btn-promo" href="#" data-placeholder="support">Contact our team<svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0.5 6h11M6 0.5 11.5 6 6 11.5"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- ============================== FOOTER ============================== -->
+    <footer class="footer" id="footer">
+      <img class="footer-photo" src="assets/img/footer-sunset.jpg" alt="" aria-hidden="true">
+      <div class="footer-wash" aria-hidden="true"></div>
+      <a class="footer-logo" href="#top" data-scroll aria-label="TAKEOFF, from the Times Prime collection. Back to top"><img src="assets/img/logo-takeoff-black.png" alt=""></a>
+      <p class="footer-tagline">An airport benefits pass, from the Times Prime Collection.</p>
+      <div class="footer-stores">
+        <a class="store store--dark" href="#pricing" data-scroll><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v8.5M3 6l4 3.5L11 6M1 13h12"/></svg>App Store</a>
+        <a class="store store--light" href="#pricing" data-scroll><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v8.5M3 6l4 3.5L11 6M1 13h12"/></svg>Google Play</a>
+      </div>
+      <nav class="footer-col footer-col--explore" aria-label="Explore">
+        <p>EXPLORE</p>
+        <a href="#how-it-works" data-scroll>How it works</a>
+        <a href="#benefits" data-scroll>Benefits</a>
+        <a href="#where-it-works" data-scroll>Where it works</a>
+        <a href="#plan-your-route" data-scroll>Plan your route</a>
+        <a href="#faq" data-scroll>FAQ</a>
+      </nav>
+      <nav class="footer-col footer-col--company" aria-label="Company">
+        <p>COMPANY</p>
+        <a href="#" data-placeholder="about">About</a>
+        <a href="#" data-placeholder="terms">Terms of Use</a>
+        <a href="#" data-placeholder="privacy">Privacy Policy</a>
+      </nav>
+      <div class="footer-rule" aria-hidden="true"></div>
+      <p class="footer-legal">© 2026 Takeoff by Times Prime. All rights reserved.</p>
+      <p class="footer-legal footer-legal--r">Times Internet Limited</p>
+    </footer>
+  </div>
+</div>
+
+<script src="js/motion.js"></script>
+<script src="js/scroll.js"></script>
+<script src="js/video.js"></script>
+<script src="js/read-along.js"></script>
+<script src="js/clouds.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/tab-pill.js"></script>
+<script src="js/carousel.js"></script>
+<script src="js/counter.js"></script>
+<script src="js/airports.js"></script>
+<script src="js/route.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/pricing.js"></script>
+</body>
+</html>

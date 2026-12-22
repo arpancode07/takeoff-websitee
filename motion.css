@@ -1,0 +1,31 @@
+/* TAKEOFF · CSS-driven motion (springs live in js/motion.js) */
+
+/* the hero clouds drift in js/clouds.js (slow sway + scroll depth); the journey card's cloud drifts here */
+
+/* hero entrance: hidden until js/hero.js takes over (only when JS runs) */
+.js:not(.reduce) .hero-phone { opacity: 0; }
+.js:not(.reduce) .hpill { opacity: 0; }
+
+/* carousel: the front frame dips slightly as it slides to the back */
+@keyframes to-back { 0% { scale: 1; } 45% { scale: .93; } 100% { scale: 1; } }
+.frame.to-back { animation: to-back .7s var(--ease-io); }
+
+/* QR focus when "Buy the pass in the app" is pressed */
+@keyframes qr-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 249, 63, .75); }
+  70% { box-shadow: 0 0 0 26px rgba(255, 249, 63, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 249, 63, 0); }
+}
+.qr-card::after { content: ""; position: absolute; left: 7.5px; top: 7.5px; width: 217px; height: 217px; border-radius: 22px; pointer-events: none; }
+.qr-card.focus { transform: scale(1.05); }
+.qr-card.focus::after { animation: qr-ring 1s ease-out 2; }
+
+/* ---------------- reduced motion: everything still works, nothing drifts ----------------
+   The OS setting applies directly; .reduce (set by motion.js) covers the same case once scripts run. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .frame, .step-card, .step-shadow, .offer, .ride, .promo, .store, .btn-buy, .btn-navy, .btn-getapp, .qa-a, .faq-list, .plan, .leg, .plan-cta { transition-duration: .001ms !important; }
+}
+.reduce *, .reduce *::before, .reduce *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+.reduce .frame, .reduce .step-card, .reduce .step-shadow, .reduce .offer, .reduce .ride, .reduce .promo, .reduce .store,
+.reduce .btn-buy, .reduce .btn-navy, .reduce .btn-getapp, .reduce .qa-a, .reduce .faq-list, .reduce .plan, .reduce .leg, .reduce .plan-cta { transition-duration: .001ms !important; }

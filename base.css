@@ -1,0 +1,168 @@
+/* TAKEOFF · base: font, tokens, page scaling, shared components
+   The page is laid out at the Figma desktop width (1728px) and scaled to the
+   window with CSS zoom (--z is set in <head>). Desktop only. */
+
+@font-face {
+  font-family: "Gabarito";
+  src: url("../assets/fonts/Gabarito-Variable.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font: "Gabarito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --navy: #0f172a;
+  --navy-2: #111a30;
+  --navy-3: #18223f;
+  --ink: #111111;
+  --yellow: #fff93f;
+  --sky: #5da7fa;
+  --sky-2: #6aaefa;
+  --base: #c5e0fb;
+  --slate: #475569;
+  --slate-2: #334155;
+  --slate-3: #1e293b;
+  --mist: #eef2ff;
+  --mist-2: #eef5ff;
+  --muted: #cbd5e1;
+  --ease-out: cubic-bezier(.22, .8, .24, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --z: 1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--base); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-width: 0;
+  font-family: var(--font); color: var(--navy); line-height: 1.2;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+img, video, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 12px; }
+
+.skip { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 12px 18px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 700; }
+.skip:focus { top: 16px; }
+
+/* ---------- page frame ---------- */
+.page {
+  position: relative; width: 1728px; zoom: var(--z);
+  overflow-x: clip; /* clip, not hidden: keeps position:sticky working */
+}
+.page section, .page header, .page footer { position: relative; width: 1728px; }
+.abs { position: absolute; }
+.svg-defs { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- shared bits ---------- */
+.eyebrow { font-weight: 700; font-size: 14px; letter-spacing: .02em; color: var(--slate); }
+
+.tag {
+  position: absolute; display: inline-flex; align-items: center; justify-content: center;
+  height: var(--th, 38px); padding: 0 var(--tp, 16px); border-radius: var(--tr, 10px);
+  background: var(--tb, var(--yellow)); color: var(--tc, var(--navy));
+  box-shadow: var(--tsx, 3px) var(--tsy, 3px) 0 var(--ts, var(--navy));
+  font-weight: 700; font-size: 18px; line-height: 1; white-space: nowrap;
+}
+.tag--blue { --ts: var(--sky); --th: 42px; --tp: 23px; --tr: 8.8px; }
+.tag--navy { --tb: var(--navy); --tc: var(--yellow); --ts: var(--sky); }
+.tag--tilt { transform: rotate(-3deg); transform-origin: 0 0; }
+
+/* yellow "Get the app" button */
+.btn-getapp {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 68px; width: 148px; border-radius: 45px;
+  background: var(--yellow); color: var(--ink); font-weight: 700; font-size: 14px;
+  transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), background-color .2s;
+}
+.btn-getapp:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(15, 23, 42, .45); background: #fffb6e; }
+.btn-getapp:active { transform: translateY(0) scale(.98); }
+.btn-getapp--sm { height: 52px; }
+
+/* navy button */
+.btn-navy {
+  display: inline-flex; align-items: center; gap: 12px; height: 60px; padding: 0 28px;
+  border-radius: 18px; background: var(--navy); color: #fff; font-weight: 700; font-size: 18px;
+  transition: background-color .2s, transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
+}
+.btn-navy svg { transition: transform .25s var(--ease-out); }
+.btn-navy:hover { background: #1b2540; transform: translateY(-1px); box-shadow: 0 14px 28px -14px rgba(15, 23, 42, .6); }
+.btn-navy:hover svg { transform: translateX(3px); }
+.btn-navy:active { transform: scale(.98); }
+
+/* ---------- logos (the PNG carries padding; crop it like the Figma symbol) ---------- */
+.nav-logo { position: absolute; display: block; width: 153px; height: 37px; overflow: hidden; border-radius: 6px; }
+.nav-logo img { position: absolute; width: 178.6px; max-width: none; height: auto; left: -12.77px; top: -7.06px; }
+/* the hero logo is 18% larger, same crop */
+.nav-hero .nav-logo { width: 180px; height: 43.53px; border-radius: 7px; }
+.nav-hero .nav-logo img { width: 210.12px; left: -15.02px; top: -8.31px; }
+
+/* ============================== NAVS ==============================
+   One navigation in two states. At the top the hero nav shows: the logo on the sky, a glass tab bar
+   and the yellow button. Past the hero, js/scroll.js turns it into the sticky nav: the tab bar
+   stretches into the dark bar and darkens, the logo glides into it and settles to size, the button
+   slides in and slims; scrolling back runs it in reverse. Both states share the same tab row
+   (14px, 30px padding), so the tabs only shift and change colour. */
+.nav-hero {
+  position: sticky; top: 20px; z-index: 40;
+  margin: 0 0 0 86px; width: 1556px; height: 68px;
+}
+.nav-hero .nav-logo { left: 0; top: 12.24px; }
+.nav-hero-tabs {
+  position: absolute; left: 776.5px; top: 0; height: 68px; padding: 0 8px; transform: translateX(-50%);
+  display: flex; align-items: center;
+  border-radius: 45px; background: rgba(255, 255, 255, .5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+}
+.nav-hero-tabs a, .tab {
+  position: relative; display: inline-flex; align-items: center; height: 52px; padding: 0 30px;
+  border-radius: 35px; font-weight: 700; font-size: 14px; white-space: nowrap;
+}
+.nav-hero-tabs a { color: #000; transition: background-color .2s, color .2s; }
+.nav-hero-tabs a:hover { background: rgba(255, 255, 255, .7); }
+.nav-hero .btn-getapp { position: absolute; right: 0; top: 0; }
+
+/* sticky nav (without scripts: a plain sticky bar) */
+.nav-dark {
+  position: sticky; top: 20px; z-index: 50;
+  margin: 0 0 0 308px; width: 1110px; height: 68px; border-radius: 45px;
+  background: rgba(0, 0, 0, .8);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow: 0 18px 40px -24px rgba(15, 23, 42, .55);
+}
+.nav-bg { display: none; }
+.nav-dark .nav-logo { left: 34px; top: 15.5px; }
+.tabs { position: absolute; left: 236px; top: 8px; height: 52px; display: flex; }
+.tab { z-index: 1; color: var(--tc, #fff); transition: color .25s; }
+.nav-dark:not(.is-light) .tab:hover { color: var(--yellow); }
+.tab[aria-current="true"], .tab[aria-current="true"]:hover { color: #000; }
+.tab-pill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 162px; border-radius: 35px; background: #fff;
+  will-change: transform, width, opacity; pointer-events: none;
+  transform: translateX(-4px);
+}
+.nav-dark .btn-getapp { position: absolute; left: 956px; top: 8px; }
+
+/* with scripts the sticky nav is a full-width fixed layer; its bar (.nav-bg), logo, tabs and button
+   are placed every frame by js/scroll.js, and it stays hidden until the hero nav hands over */
+.js .nav-dark {
+  position: fixed; left: 0; top: 20px; margin: 0; width: 1728px; background: none; border-radius: 0; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; visibility: hidden; pointer-events: none;
+}
+.js .nav-dark > * { pointer-events: auto; }
+.js .nav-bg {
+  display: block; position: absolute; left: 0; top: 0; width: 1110px; height: 68px; border-radius: 45px;
+  background: rgba(0, 0, 0, .8);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow: 0 18px 40px -24px rgba(15, 23, 42, .55);
+  will-change: transform, width;
+}
+.js .nav-dark.is-moving .tab { transition: none; }
+.js .nav-dark .nav-logo, .js .nav-dark .tabs, .js .nav-dark .btn-getapp { left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.js .nav-dark .btn-getapp { transition: translate .2s var(--ease-out), box-shadow .2s var(--ease-out), background-color .2s; }
+.js .nav-dark .btn-getapp:hover { translate: 0 -1px; }
+.js .nav-dark .btn-getapp:active { translate: 0 0; }
